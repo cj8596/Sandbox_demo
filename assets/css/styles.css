@@ -2958,3 +2958,20 @@ html.sandbox-page-transitions body.sandbox-page-leaving {
     transform: none !important;
   }
 }
+
+/* SANDBOX COLOUR REFINEMENT — lighter teal surfaces */
+:root {
+  --sb-teal-light: #16827f;
+  --sb-teal-mid: #176f6c;
+}
+.navbar {
+  background: var(--sb-teal-mid) !important;
+}
+.contact-hero {
+  background: var(--sb-teal-light) !important;
+}
+.final-cta {
+  background:
+    radial-gradient(circle at 86% 10%, rgba(190,230,228,.2), transparent 28%),
+    linear-gradient(120deg, #16827f, #17605d) !important;
+}

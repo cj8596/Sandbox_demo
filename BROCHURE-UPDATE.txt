@@ -1,0 +1,7 @@
+Brochure updates applied:
+- Six formal programmes and durations from brochure page 4 are reflected on Courses page and enquiry form.
+- Enquiry form now captures preferred campus.
+- Three campuses and their brochure addresses are reflected on Contact page.
+- Java API DTO, entity, service and MySQL schema now store campus with each enquiry.
+- Brochure does not state fees, detailed syllabus, eligibility or batch dates; these remain enquiry/counselling details.
+Update SANDBOX_ENQUIRY_API in assets/js/main.js with the deployed HTTPS API URL before launch.

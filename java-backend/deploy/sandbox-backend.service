@@ -1,0 +1,20 @@
+[Unit]
+Description=SandBox Skill Institute Enquiry API
+After=network.target
+
+[Service]
+Type=simple
+User=sandboxapi
+Group=sandboxapi
+WorkingDirectory=/opt/sandbox-backend
+EnvironmentFile=/etc/sandbox-backend.env
+ExecStart=/usr/bin/java -Xms128m -Xmx512m -jar /opt/sandbox-backend/sandbox-backend-1.0.0.jar
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

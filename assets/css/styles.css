@@ -2959,19 +2959,255 @@ html.sandbox-page-transitions body.sandbox-page-leaving {
   }
 }
 
-/* SANDBOX COLOUR REFINEMENT — lighter teal surfaces */
+/* Exact original SandBox logo lockup — no recreated lettering */
+.navbar { background:#006D6B !important; }
+.brand-exact { display:flex !important; align-items:center; width:176px; height:76px; min-width:0; }
+.brand-exact img { display:block; width:100%; height:100%; object-fit:contain; object-position:left center; }
+.footer-exact-logo { display:block; width:min(270px,100%); height:auto; object-fit:contain; margin:0 0 16px; }
+.footer-brand-lockup { display:block; width:min(270px,100%); margin:0 0 16px; }
+.footer-brand-lockup .footer-exact-logo { margin:0; }
+@media(max-width:1000px) {
+  .brand-exact { width:150px; height:68px; }
+}
+@media(max-width:760px) {
+  .brand-exact { width:132px; height:62px; }
+}
+
+
+/* Brand teal harmonised with footer: slightly lighter for primary surfaces */
 :root {
-  --sb-teal-light: #16827f;
-  --sb-teal-mid: #176f6c;
+  --sb-footer-teal: #082523;
+  --sb-primary-teal: #0B302E;
 }
+.announcement,
 .navbar {
-  background: var(--sb-teal-mid) !important;
+  background-color: #0B302E !important;
 }
-.contact-hero {
-  background: var(--sb-teal-light) !important;
+.navbar { background:#0B302E !important; }
+footer {
+  background:#082523 !important;
 }
-.final-cta {
-  background:
-    radial-gradient(circle at 86% 10%, rgba(190,230,228,.2), transparent 28%),
-    linear-gradient(120deg, #16827f, #17605d) !important;
+
+
+/* CONTACT PAGE — campus locations with embedded main-campus map */
+.campus-map-layout {
+  display:grid;
+  grid-template-columns:minmax(0, 1.05fr) minmax(320px, .95fr);
+  gap:28px;
+  align-items:stretch;
+  margin-top:38px;
+}
+.campus-map-layout .campus-cards {
+  display:grid;
+  grid-template-columns:1fr;
+  gap:0;
+}
+.campus-map-layout .campus-cards article {
+  padding:22px 24px;
+  border-bottom:1px solid #ded6c4;
+}
+.campus-map-layout .campus-cards article:first-child { padding-top:18px; }
+.campus-map-layout .campus-cards article:last-child { border-bottom:0; }
+.campus-map {
+  min-height:100%;
+  display:flex;
+  flex-direction:column;
+  background:#ded6c4;
+  padding:14px;
+}
+.campus-map-heading {
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  padding:10px 10px 14px;
+  color:#006d6b;
+}
+.campus-map-heading span {
+  color:#f26922;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.16em;
+}
+.campus-map-heading strong {
+  font-size:17px;
+  font-weight:700;
+}
+.campus-map iframe {
+  display:block;
+  width:100%;
+  flex:1;
+  min-height:430px;
+  border:0;
+  background:#fff;
+}
+.campus-map-link {
+  display:inline-flex;
+  align-self:flex-start;
+  margin:13px 10px 5px;
+  color:#006d6b !important;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.07em;
+  text-decoration:none;
+}
+@media(max-width:900px) {
+  .campus-map-layout { grid-template-columns:1fr; }
+  .campus-map iframe { min-height:360px; }
+}
+@media(max-width:560px) {
+  .campus-map-layout { gap:20px; margin-top:26px; }
+  .campus-map { padding:10px; }
+  .campus-map iframe { min-height:300px; }
+  .campus-map-layout .campus-cards article { padding:18px 4px; }
+}
+
+/* Contact page: one individual map beside each campus address */
+.campus-map-per-card {
+  display:grid;
+  grid-template-columns:1fr;
+  gap:18px;
+  margin-top:38px;
+}
+.campus-map-card {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(300px,.9fr);
+  gap:24px;
+  align-items:stretch;
+  padding:22px;
+  background:#ded6c4;
+}
+.campus-map-info { align-self:center; }
+.campus-map-info>span {
+  display:block;
+  color:#a94212;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.15em;
+  margin-bottom:10px;
+}
+.campus-map-info h3 {
+  color:#006d6b;
+  font-size:24px;
+  margin:0 0 10px;
+}
+.campus-map-info p {
+  color:#344b44;
+  font-size:14px;
+  line-height:1.75;
+  margin:0 0 15px;
+}
+.campus-map-info a {
+  color:#a94212 !important;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.07em;
+  text-decoration:none;
+}
+.campus-map-card iframe {
+  display:block;
+  width:100%;
+  min-height:250px;
+  height:100%;
+  border:0;
+  background:#fff;
+}
+@media(max-width:760px) {
+  .campus-map-card { grid-template-columns:1fr; gap:16px; padding:17px; }
+  .campus-map-card iframe { min-height:260px; }
+}
+
+
+/* Home-page opening logo buffer */
+.home-page .sandbox-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 32px;
+  background: #082523;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 650ms ease, visibility 650ms ease;
+}
+.home-page .sandbox-intro img {
+  display: block;
+  width: min(310px, 72vw);
+  height: auto;
+  max-height: 52vh;
+  object-fit: contain;
+  animation: sandbox-intro-logo 1.15s ease both;
+}
+.home-page .sandbox-intro-line {
+  width: 46px;
+  height: 2px;
+  border-radius: 2px;
+  background: #F26922;
+  transform-origin: center;
+  animation: sandbox-intro-line 1.25s ease-in-out both;
+}
+.home-page .sandbox-intro.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+@keyframes sandbox-intro-logo {
+  from { opacity: 0; transform: translateY(9px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes sandbox-intro-line {
+  from { opacity: 0; transform: scaleX(.15); }
+  to { opacity: 1; transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-page .sandbox-intro,
+  .home-page .sandbox-intro img,
+  .home-page .sandbox-intro-line { animation: none; transition: none; }
+}
+
+
+/* Contact locations: compact side-by-side campus cards */
+.campus-map-per-card {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+.campus-map-per-card .campus-map-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 18px;
+  background: #ded6c4;
+}
+.campus-map-per-card .campus-map-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1 0 auto;
+}
+.campus-map-per-card .campus-map-info h3 {
+  font-size: 21px;
+  margin-bottom: 8px;
+}
+.campus-map-per-card .campus-map-info p {
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+.campus-map-per-card .campus-map-card iframe {
+  height: 190px;
+  min-height: 190px;
+  flex: 0 0 190px;
+}
+@media (max-width: 980px) {
+  .campus-map-per-card { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .campus-map-per-card { grid-template-columns: 1fr; gap: 14px; }
+  .campus-map-per-card .campus-map-card { padding: 17px; }
+  .campus-map-per-card .campus-map-card iframe { height: 210px; min-height: 210px; flex-basis: 210px; }
 }
